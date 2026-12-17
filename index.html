@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas Finish the Lyrics - Party Game</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Great+Vibes&family=Lilita+One&display=swap');
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Fredoka,system-ui,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0%,#1f6b45 0%,#0f3d27 55%,#08261a 100%);overflow-x:hidden;min-height:100vh}
+.snow{position:fixed;top:-20px;color:#fff;opacity:.7;pointer-events:none;animation:fall linear infinite;z-index:0}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.wrap{position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:2.2vh 3vw;min-height:100vh;display:flex;flex-direction:column}
+.logo{text-align:center;line-height:.9}
+.logo .sc{font-family:'Great Vibes',cursive;color:#f6d77b;font-size:clamp(40px,6vw,92px)}
+.logo .bd{font-family:'Lilita One',sans-serif;font-size:clamp(34px,5.4vw,84px);letter-spacing:2px;text-shadow:0 4px 0 #b8860b}
+.sub{text-align:center;color:#f6d77b;font-size:clamp(14px,1.6vw,22px);margin:6px 0 18px}
+.panel{background:rgba(255,255,255,.08);border:3px solid #e2b64b;border-radius:22px;padding:22px;margin:0 auto;width:min(900px,100%)}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+label.h{display:block;text-align:center;font-weight:700;color:#f6d77b;font-size:20px;margin-top:10px}
+input.tn{font:inherit;font-size:20px;padding:10px 14px;border-radius:12px;border:2px solid #e2b64b;width:200px;text-align:center}
+.opt{font:inherit;font-size:20px;font-weight:600;padding:10px 20px;border-radius:999px;border:2px solid #e2b64b;background:transparent;color:#fff;cursor:pointer}
+.opt.on{background:#e2b64b;color:#0f3d27}
+.btn{font:inherit;font-weight:700;font-size:clamp(18px,2vw,28px);padding:14px 30px;border-radius:16px;border:0;cursor:pointer;background:linear-gradient(#f6d77b,#d6a032);color:#0f3d27;box-shadow:0 5px 0 #8a6416}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8a6416}
+.btn.red{background:linear-gradient(#e0473e,#a8201a);color:#fff;box-shadow:0 5px 0 #6b120e}
+.btn.ghost{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;border:2px solid #fff}
+.hide{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:clamp(14px,1.5vw,22px)}
+.pill{background:#e2b64b;color:#0f3d27;border-radius:999px;padding:6px 16px;font-weight:700}
+.card{flex:1;margin:2vh 0;background:#fff;color:#0f3d27;border-radius:28px;border:6px solid #e2b64b;padding:3vh 4vw;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.song{font-size:clamp(16px,1.8vw,26px);color:#1f6b45;font-weight:600}
+.prompt{font-family:'Lilita One',sans-serif;font-size:clamp(28px,4.4vw,74px);line-height:1.15;margin:2vh 0}
+.ans{font-family:'Lilita One',sans-serif;font-size:clamp(30px,5vw,84px);color:#fff;background:#1f6b45;border-radius:18px;padding:.15em .6em;border:4px solid #e2b64b}
+.timer{position:absolute;top:16px;right:20px;width:clamp(60px,7vw,110px);height:clamp(60px,7vw,110px);border-radius:50%;display:grid;place-items:center;font-family:'Lilita One';font-size:clamp(24px,3vw,46px);color:#0f3d27;background:conic-gradient(#e2b64b var(--p,100%),#eee 0)}
+.timer span{background:#fff;border-radius:50%;width:78%;height:78%;display:grid;place-items:center}
+.timer.low span{color:#c0281f}
+.ctrl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:2vh}
+.team{background:rgba(255,255,255,.1);border:3px solid #e2b64b;border-radius:18px;padding:10px;text-align:center}
+.team .n{font-weight:700;font-size:clamp(16px,1.7vw,24px)}.team .s{font-family:'Lilita One';font-size:clamp(34px,4vw,60px);color:#f6d77b}
+.team button{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:10px;padding:6px 12px;margin:2px;cursor:pointer;background:#fff;color:#0f3d27}
+.team.lead{background:rgba(226,182,75,.28)}
+.win{font-family:'Lilita One';font-size:clamp(36px,6vw,96px);color:#f6d77b;text-align:center}
+.help{font-size:15px;color:#e8f3ec;text-align:center;margin-top:10px}
+</style></head><body>
+<div class="wrap">
+ <section id="setup">
+  <div class="logo"><div class="sc">Christmas</div><div class="bd">FINISH THE LYRICS</div></div>
+  <div class="sub">The TV &amp; phone party game &middot; 75 classic carol lyrics &middot; 3 levels</div>
+  <div class="panel">
+   <label class="h">Teams</label>
+   <div class="row" id="tnames"></div>
+   <div class="row"><button class="opt" id="addT">+ Add team</button><button class="opt" id="remT">- Remove team</button></div>
+   <label class="h">Level</label>
+   <div class="row" id="lv"><button class="opt on" data-v="easy">Easy (1 pt)</button><button class="opt" data-v="medium">Medium (2 pts)</button><button class="opt" data-v="hard">Hard (3 pts)</button><button class="opt" data-v="mixed">Mixed</button></div>
+   <label class="h">Timer</label>
+   <div class="row" id="tm"><button class="opt" data-v="10">10 s</button><button class="opt on" data-v="20">20 s</button><button class="opt" data-v="30">30 s</button><button class="opt" data-v="0">Off</button></div>
+   <label class="h">Rounds</label>
+   <div class="row" id="rd"><button class="opt" data-v="10">10</button><button class="opt on" data-v="15">15</button><button class="opt" data-v="25">25</button><button class="opt" data-v="99">All</button></div>
+   <div class="row" style="margin-top:18px"><button class="btn" id="start">Start Game</button></div>
+   <div class="help">Keys: Space = reveal answer &middot; N = next &middot; 1-4 = give points to team &middot; S = show song name</div>
+  </div>
+ </section>
+ <section id="game" class="hide" style="display:flex;flex-direction:column;flex:1">
+  <div class="top"><span class="pill" id="lvl">EASY</span><span id="cnt">Lyric 1 / 15</span><button class="btn ghost" style="font-size:16px;padding:6px 14px" id="quit">End game</button></div>
+  <div class="card">
+   <div class="timer" id="timer"><span id="tt">20</span></div>
+   <div class="song" id="song">Song: <button class="opt" style="font-size:16px;padding:4px 12px;color:#0f3d27" id="showSong">Show song name</button></div>
+   <div class="prompt" id="prompt"></div>
+   <div class="ans hide" id="ans"></div>
+  </div>
+  <div class="ctrl"><button class="btn" id="reveal">Reveal Answer</button><button class="btn red" id="next">Next Lyric &#9654;</button></div>
+  <div class="teams" id="teams"></div>
+ </section>
+ <section id="end" class="hide" style="text-align:center">
+  <div class="logo"><div class="sc">Christmas</div><div class="bd">FINISH THE LYRICS</div></div>
+  <div class="win" id="winner"></div>
+  <div class="teams" id="final" style="max-width:900px;margin:3vh auto"></div>
+  <button class="btn" id="again">Play Again</button>
+ </section>
+</div>
+<script>
+const DATA={"easy": [{"s": "Jingle Bells", "p": "Dashing through the snow, in a one-horse ...", "a": "open sleigh"}, {"s": "Jingle Bells", "p": "Jingle bells, jingle bells, jingle ...", "a": "all the way"}, {"s": "Jingle Bells", "p": "O'er the fields we go, ...", "a": "laughing all the way"}, {"s": "We Wish You a Merry Christmas", "p": "We wish you a merry Christmas, and a ...", "a": "happy New Year"}, {"s": "We Wish You a Merry Christmas", "p": "Now bring us some ...", "a": "figgy pudding"}, {"s": "Deck the Halls", "p": "Deck the halls with boughs of ...", "a": "holly"}, {"s": "Deck the Halls", "p": "'Tis the season to be ...", "a": "jolly"}, {"s": "Silent Night", "p": "Silent night, holy night, all is calm, ...", "a": "all is bright"}, {"s": "Silent Night", "p": "Sleep in heavenly ...", "a": "peace"}, {"s": "Joy to the World", "p": "Joy to the world, the Lord ...", "a": "is come"}, {"s": "Joy to the World", "p": "Let earth receive her ...", "a": "King"}, {"s": "O Christmas Tree", "p": "O Christmas tree, O Christmas tree, how lovely are ...", "a": "thy branches"}, {"s": "The Twelve Days of Christmas", "p": "On the first day of Christmas my true love gave to me, a partridge ...", "a": "in a pear tree"}, {"s": "The Twelve Days of Christmas", "p": "On the fifth day of Christmas my true love gave to me: five golden ...", "a": "rings"}, {"s": "Up on the Housetop", "p": "Up on the housetop reindeer pause, out jumps good old ...", "a": "Santa Claus"}, {"s": "Jolly Old Saint Nicholas", "p": "Jolly old Saint Nicholas, lean your ear ...", "a": "this way"}, {"s": "Hark! The Herald Angels Sing", "p": "Hark! The herald angels sing, glory to the ...", "a": "newborn King"}, {"s": "O Come, All Ye Faithful", "p": "O come, all ye faithful, joyful and ...", "a": "triumphant"}, {"s": "O Come, All Ye Faithful", "p": "O come, let us adore Him, Christ ...", "a": "the Lord"}, {"s": "Away in a Manger", "p": "Away in a manger, no crib for a ...", "a": "bed"}, {"s": "Auld Lang Syne", "p": "Should auld acquaintance be forgot, and never brought ...", "a": "to mind"}, {"s": "Over the River and Through the Wood", "p": "Over the river and through the wood, to Grandfather's house ...", "a": "we go"}, {"s": "Go Tell It on the Mountain", "p": "Go tell it on the mountain, over the hills and ...", "a": "everywhere"}, {"s": "Angels We Have Heard on High", "p": "Angels we have heard on ...", "a": "high"}, {"s": "O Christmas Tree", "p": "O Christmas tree, O Christmas tree, thy leaves are so ...", "a": "unchanging"}], "medium": [{"s": "Jingle Bells", "p": "Bells on bobtail ring, making spirits ...", "a": "bright"}, {"s": "Jingle Bells", "p": "What fun it is to ride and sing a sleighing song ...", "a": "tonight"}, {"s": "Deck the Halls", "p": "Don we now our gay ...", "a": "apparel"}, {"s": "Deck the Halls", "p": "Troll the ancient Yuletide ...", "a": "carol"}, {"s": "Silent Night", "p": "Round yon Virgin, Mother and ...", "a": "Child"}, {"s": "Silent Night", "p": "Holy Infant so tender and ...", "a": "mild"}, {"s": "Joy to the World", "p": "Let every heart prepare Him ...", "a": "room"}, {"s": "Joy to the World", "p": "And heaven and nature ...", "a": "sing"}, {"s": "We Wish You a Merry Christmas", "p": "Good tidings we bring to you and your ...", "a": "kin"}, {"s": "The Twelve Days of Christmas", "p": "On the seventh day of Christmas my true love gave to me: seven swans ...", "a": "a-swimming"}, {"s": "The Twelve Days of Christmas", "p": "Eight maids ...", "a": "a-milking"}, {"s": "Up on the Housetop", "p": "Ho, ho, ho! Who wouldn't ...", "a": "go"}, {"s": "Hark! The Herald Angels Sing", "p": "Peace on earth, and mercy mild, God and sinners ...", "a": "reconciled"}, {"s": "O Come, All Ye Faithful", "p": "O come ye, O come ye to ...", "a": "Bethlehem"}, {"s": "Away in a Manger", "p": "The little Lord Jesus laid down His sweet ...", "a": "head"}, {"s": "Away in a Manger", "p": "The stars in the sky looked down where He ...", "a": "lay"}, {"s": "The First Noel", "p": "The first Noel the angel did ...", "a": "say"}, {"s": "The First Noel", "p": "Noel, Noel, Noel, Noel, born is the King of ...", "a": "Israel"}, {"s": "O Little Town of Bethlehem", "p": "O little town of Bethlehem, how still we see thee ...", "a": "lie"}, {"s": "God Rest Ye Merry, Gentlemen", "p": "God rest ye merry, gentlemen, let nothing you ...", "a": "dismay"}, {"s": "God Rest Ye Merry, Gentlemen", "p": "O tidings of comfort and ...", "a": "joy"}, {"s": "We Three Kings", "p": "We three kings of Orient ...", "a": "are"}, {"s": "Good King Wenceslas", "p": "Good King Wenceslas looked out on the feast of ...", "a": "Stephen"}, {"s": "O Holy Night", "p": "O holy night, the stars are brightly ...", "a": "shining"}, {"s": "It Came Upon the Midnight Clear", "p": "It came upon the midnight clear, that glorious song ...", "a": "of old"}], "hard": [{"s": "Jingle Bells", "p": "A day or two ago, I thought I'd take a ride, and soon Miss Fanny Bright was seated ...", "a": "by my side"}, {"s": "Jingle Bells", "p": "The horse was lean and lank, misfortune seemed his ...", "a": "lot"}, {"s": "Deck the Halls", "p": "See the blazing Yule before us, strike the harp and join the ...", "a": "chorus"}, {"s": "Deck the Halls", "p": "Fast away the old year passes, hail the new, ye lads and ...", "a": "lasses"}, {"s": "Silent Night", "p": "Shepherds quake at the ...", "a": "sight"}, {"s": "Joy to the World", "p": "He rules the world with truth and ...", "a": "grace"}, {"s": "Joy to the World", "p": "No more let sins and sorrows grow, nor thorns infest the ...", "a": "ground"}, {"s": "Hark! The Herald Angels Sing", "p": "Joyful, all ye nations rise, join the triumph of the ...", "a": "skies"}, {"s": "O Come, All Ye Faithful", "p": "Come and behold Him, born the King of ...", "a": "angels"}, {"s": "Away in a Manger", "p": "The cattle are lowing, the baby ...", "a": "awakes"}, {"s": "The First Noel", "p": "Was to certain poor shepherds in fields as they ...", "a": "lay"}, {"s": "The First Noel", "p": "In fields where they lay keeping their sheep, on a cold winter's night that was so ...", "a": "deep"}, {"s": "O Little Town of Bethlehem", "p": "Above thy deep and dreamless sleep the silent stars go ...", "a": "by"}, {"s": "O Little Town of Bethlehem", "p": "Yet in thy dark streets shineth the everlasting ...", "a": "Light"}, {"s": "God Rest Ye Merry, Gentlemen", "p": "Remember Christ our Saviour was born on ...", "a": "Christmas Day"}, {"s": "We Three Kings", "p": "Field and fountain, moor and mountain, following yonder ...", "a": "star"}, {"s": "We Three Kings", "p": "Westward leading, still proceeding, guide us to thy perfect ...", "a": "light"}, {"s": "Good King Wenceslas", "p": "When the snow lay round about, deep and crisp and ...", "a": "even"}, {"s": "Good King Wenceslas", "p": "Brightly shone the moon that night, though the frost was ...", "a": "cruel"}, {"s": "O Holy Night", "p": "It is the night of our dear Saviour's ...", "a": "birth"}, {"s": "O Holy Night", "p": "Fall on your knees! O hear the angel ...", "a": "voices"}, {"s": "It Came Upon the Midnight Clear", "p": "From angels bending near the earth, to touch their harps ...", "a": "of gold"}, {"s": "Angels We Have Heard on High", "p": "And the mountains in reply, echoing their joyous ...", "a": "strains"}, {"s": "Jolly Old Saint Nicholas", "p": "Christmas Eve is coming soon; now, you dear old man, whisper what you'll bring to me; tell me if ...", "a": "you can"}, {"s": "Over the River and Through the Wood", "p": "The horse knows the way to carry the sleigh through the white and drifted ...", "a": "snow"}]};
+const PTS={easy:1,medium:2,hard:3};
+const S={teams:['Team Holly','Team Jolly'],level:'easy',time:20,rounds:15,q:[],i:0,sc:[],rev:false,t:0,iv:null};
+const $=id=>document.getElementById(id);
+for(let i=0;i<26;i++){const f=document.createElement('div');f.className='snow';f.textContent='\u2744';f.style.left=Math.random()*100+'vw';f.style.fontSize=(10+Math.random()*18)+'px';f.style.animationDuration=(7+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(f)}
+function renderNames(){$('tnames').innerHTML=S.teams.map((t,i)=>'<input class="tn" id="n'+i+'" value="'+t.replace(/"/g,'&quot;')+'">').join('');S.teams.forEach((t,i)=>$('n'+i).oninput=e=>S.teams[i]=e.target.value||('Team '+(i+1)))}
+renderNames();
+$('addT').onclick=()=>{if(S.teams.length<4){S.teams.push(['Team Ivy','Team Star'][S.teams.length-2]);renderNames()}};
+$('remT').onclick=()=>{if(S.teams.length>1){S.teams.pop();renderNames()}};
+function group(id,key,num){document.querySelectorAll('#'+id+' .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' .opt').forEach(x=>x.classList.remove('on'));b.classList.add('on');S[key]=num?+b.dataset.v:b.dataset.v})}
+group('lv','level');group('tm','time',1);group('rd','rounds',1);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(){let pool=S.level==='mixed'?['easy','medium','hard'].flatMap(l=>DATA[l].map(x=>({...x,l}))):DATA[S.level].map(x=>({...x,l:S.level}));
+ S.q=shuffle(pool).slice(0,S.rounds);S.i=0;S.sc=S.teams.map(()=>0);
+ $('setup').classList.add('hide');$('end').classList.add('hide');$('game').classList.remove('hide');show()}
+function show(){const q=S.q[S.i];S.rev=false;$('lvl').textContent=q.l.toUpperCase()+' \u00b7 '+PTS[q.l]+' PT'+(PTS[q.l]>1?'S':'');$('cnt').textContent='Lyric '+(S.i+1)+' / '+S.q.length;
+ $('prompt').textContent=q.p;$('ans').classList.add('hide');$('ans').textContent=q.a;$('song').innerHTML='Song: <button class="opt" style="font-size:16px;padding:4px 12px;color:#0f3d27" id="showSong">Show song name</button>';$('showSong').onclick=showSong;
+ $('next').textContent=S.i==S.q.length-1?'Finish \u2605':'Next Lyric \u25b6';teams();timer()}
+function showSong(){$('song').textContent='Song: '+S.q[S.i].s}
+function timer(){clearInterval(S.iv);const T=S.time;$('timer').classList.toggle('hide',!T);if(!T)return;S.t=T;draw();S.iv=setInterval(()=>{S.t--;draw();if(S.t<=0){clearInterval(S.iv);beep()}},1000)}
+function draw(){$('tt').textContent=S.t;$('timer').style.setProperty('--p',(S.t/S.time*100)+'%');$('timer').classList.toggle('low',S.t<=5)}
+function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=440;o.connect(g);g.connect(c.destination);g.gain.value=.15;o.start();o.stop(c.currentTime+.4)}catch(e){}}
+function reveal(){S.rev=true;clearInterval(S.iv);$('ans').classList.remove('hide');showSong()}
+function teams(){const m=Math.max(...S.sc);$('teams').innerHTML=S.teams.map((t,i)=>'<div class="team'+(S.sc[i]===m&&m>0?' lead':'')+'"><div class="n">'+esc(t)+'</div><div class="s">'+S.sc[i]+'</div><button onclick="give('+i+',1)">+ Correct</button><button onclick="give('+i+',-1)">\u2212</button></div>').join('')}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+function give(i,d){const p=PTS[S.q[S.i].l];S.sc[i]=Math.max(0,S.sc[i]+d*p);teams()}
+function next(){if(S.i<S.q.length-1){S.i++;show()}else end()}
+function end(){clearInterval(S.iv);$('game').classList.add('hide');$('end').classList.remove('hide');const m=Math.max(...S.sc);const w=S.teams.filter((t,i)=>S.sc[i]===m);
+ $('winner').textContent=(w.length>1?'It\u2019s a tie! ':'')+w.join(' & ')+(w.length>1?'':' wins!');
+ $('final').innerHTML=S.teams.map((t,i)=>'<div class="team'+(S.sc[i]===m?' lead':'')+'"><div class="n">'+esc(t)+'</div><div class="s">'+S.sc[i]+'</div></div>').join('')}
+$('start').onclick=start;$('reveal').onclick=reveal;$('next').onclick=next;$('quit').onclick=end;$('again').onclick=()=>{$('end').classList.add('hide');$('setup').classList.remove('hide')};
+document.addEventListener('keydown',e=>{if($('game').classList.contains('hide')||e.target.tagName==='INPUT')return;if(e.code==='Space'){e.preventDefault();reveal()}else if(e.key==='n'||e.key==='N'||e.key==='ArrowRight')next();else if(e.key==='s'||e.key==='S')showSong();else if(/^[1-4]$/.test(e.key)&&+e.key<=S.teams.length)give(+e.key-1,1)});
+window.__ftl={S,start,reveal,give,next,show,teams};
+<\/script></body></html>
