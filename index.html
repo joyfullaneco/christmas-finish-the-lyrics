@@ -38,6 +38,21 @@ input.tn{font:inherit;font-size:20px;padding:10px 14px;border-radius:12px;border
 .team.lead{background:rgba(226,182,75,.28)}
 .win{font-family:'Lilita One';font-size:clamp(36px,6vw,96px);color:#f6d77b;text-align:center}
 .help{font-size:15px;color:#e8f3ec;text-align:center;margin-top:10px}
+
+/* ===== Mobile setup fits above the fold (JoyfulLaneCo audit) ===== */
+@media(max-width:600px){
+.wrap{padding:8px 12px}
+.logo .sc{font-size:34px}.logo .bd{font-size:30px}
+.sub{margin:2px 0 8px;font-size:13px}
+.panel{padding:10px 12px;border-radius:18px}
+label.h{margin-top:6px;font-size:16px}
+.row{gap:6px;margin:4px 0}
+#tnames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+input.tn{width:100%;min-width:0;font-size:16px;padding:6px 8px}
+.opt{font-size:15px;padding:6px 12px}
+.btn{font-size:20px;padding:10px 26px}
+.help{font-size:12px;margin-top:6px}
+}
 </style></head><body>
 <div class="wrap">
  <section id="setup">
